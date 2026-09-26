@@ -6,7 +6,9 @@ export const categoryController = {
       const existing = await Category.findOne({
         where: { name: req.body.name, userId: req.userId },
       });
-      if (existing) throw new Error("Categoria já existe");
+      if (existing) {
+        return res.status(409).json({ message: "Categoria já existe." });
+      }
       const category = await Category.create({
         ...req.body,
         userId: req.userId,
