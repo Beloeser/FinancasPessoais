@@ -28,10 +28,10 @@ describe('Categorias (integração)', () => {
     expect(res.body.userId).toBeDefined()
   })
 
-  it('rejeita categoria duplicada para o mesmo usuário', async () => {
+  it('rejeita categoria duplicada para o mesmo usuário (409)', async () => {
     await request(app).post('/api/categories').set(authHeader(token)).send({ name: 'Lazer' })
     const res = await request(app).post('/api/categories').set(authHeader(token)).send({ name: 'Lazer' })
-    expect(res.status).toBe(500)
+    expect(res.status).toBe(409)
     expect(res.body.message).toBe('Categoria já existe')
   })
 
